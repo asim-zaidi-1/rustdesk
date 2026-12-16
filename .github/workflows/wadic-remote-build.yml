@@ -1,0 +1,21 @@
+name: WADIC Remote - Build clients
+
+# Manual trigger: Actions tab -> "WADIC Remote - Build clients" -> Run workflow.
+# Builds the clients with WADIC's self-hosted server + key baked in (set in the
+# shared env block of flutter-build.yml) and uploads the installers as artifacts.
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload-tag:
+        description: "Release/tag label for the artifacts"
+        type: string
+        default: "wadic-remote"
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.upload-tag }}

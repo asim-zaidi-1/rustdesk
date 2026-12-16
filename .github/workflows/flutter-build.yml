@@ -21,6 +21,10 @@ on:
 # in this file!
 
 env:
+  # WADIC Remote: bake in the self-hosted server + public key at compile time so
+  # clients auto-connect to WADIC's server with nothing for the user to configure.
+  RENDEZVOUS_SERVER: "35.161.117.207"
+  RS_PUB_KEY: "4uuoUqCP2r8jj6j7N72IFIXHjNekxs5og9O0HWyk6Fo="
   SCITER_RUST_VERSION: "1.75" # https://github.com/rustdesk/rustdesk/discussions/7503, also 1.78 has ABI change which causes our sciter version not working, https://blog.rust-lang.org/2024/03/30/i128-layout-update.html
   RUST_VERSION: "1.75" # sciter failed on m1 with 1.78 because of https://blog.rust-lang.org/2024/03/30/i128-layout-update.html
   MAC_RUST_VERSION: "1.81" # 1.81 is requred for macos, because of https://github.com/yury/cidre requires 1.81
